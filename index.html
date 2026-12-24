@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarberShop | Barbería en San Pedro de Montes de Oca (muestra)</title>
+<meta name="description" content="Muestra de página web para una barbería ficticia en San Pedro de Montes de Oca: servicios con precios, guía de estilos, reserva por pasos y envío de la cita por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CR">
+<meta property="og:site_name" content="BarberShop (muestra)">
+<meta property="og:title" content="BarberShop | Barbería en San Pedro de Montes de Oca (muestra)">
+<meta property="og:description" content="Proyecto de muestra: barbería ficticia con servicios, precios y reserva de cita por WhatsApp.">
+<meta property="og:url" content="https://lopez506.github.io/muestra-barberia-barbershop/">
+<meta property="og:image" content="https://lopez506.github.io/muestra-barberia-barbershop/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Interior de barbería en blanco y negro con el nombre BarberShop y el lema Precisión, estilo y buen trato. Imagen del hero generada con IA (Figma AI). No es una fotografía real.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" as="image" href="img/hero-barberia-1400.webp" imagesrcset="img/hero-barberia-800.webp 800w, img/hero-barberia-1400.webp 1400w, img/hero-barberia-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Manrope:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<!-- Sprite de ilustraciones propias en SVG (línea fina, en grises) -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="grad-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A0A0B" stop-opacity="1"/>
+      <stop offset=".55" stop-color="#0A0A0B" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0A0A0B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Monograma B en hexágono fino con filo de navaja -->
+  <symbol id="monograma" viewBox="0 0 36 36">
+    <path class="mono-hex" d="M18 2.2 31.7 10.1v15.8L18 33.8 4.3 25.9V10.1Z"/>
+    <path class="mono-b" fill-rule="evenodd" d="M12.5 9.5h6.3c3.3 0 5.2 1.8 5.2 4.6 0 1.8-.9 3.1-2.5 3.7 2.1.5 3.4 2 3.4 4.3 0 3.1-2.2 4.9-5.8 4.9h-6.6Zm3 2.9v3.8h2.6c1.4 0 2.2-.7 2.2-1.9s-.8-1.9-2.2-1.9Zm0 6.6v4.1h3c1.5 0 2.4-.8 2.4-2.1s-.9-2-2.4-2Z"/>
+    <path class="mono-filo" d="M25.6 5.4 30.4 13"/>
+  </symbol>
+
+  <!-- Retratos del equipo (línea fina, 200 x 240) -->
+  <symbol id="ret-base" viewBox="0 0 200 240">
+    <path d="M18 240C26 200 60 186 84 180M182 240C174 200 140 186 116 180"/>
+    <path d="M84 180 100 200 116 180"/>
+    <path d="M86 180V156M114 180V156"/>
+    <path d="M60 104C60 140 76 162 100 162S140 140 140 104"/>
+    <path d="M60 100c-9-3-11 18 2 22M140 100c9-3 11 18-2 22"/>
+    <path d="M82 102h12M106 102h12"/>
+    <path d="M100 108v14h-5"/>
+  </symbol>
+  <symbol id="ret-sebastian" viewBox="0 0 200 240">
+    <use href="#ret-base"/>
+    <path d="M92 136h16"/>
+    <path d="M60 104C54 66 76 44 104 44S148 66 140 104"/>
+    <path d="M84 46C90 62 104 70 124 70S138 82 140 98"/>
+    <path d="M70 70C80 60 92 56 104 58M112 54c10 2 18 8 22 16" class="suave"/>
+  </symbol>
+  <symbol id="ret-mateo" viewBox="0 0 200 240">
+    <use href="#ret-base"/>
+    <path d="M92 136h16"/>
+    <path d="M64 86C62 52 78 30 100 30S138 52 136 86"/>
+    <path d="M64 86c10-6 62-6 72 0"/>
+    <path d="M62 92v10M66 90v8M134 90v8M138 92v10" class="suave"/>
+    <path d="M74 52c10-6 22-9 34-8M96 40c12-2 24 2 32 10" class="suave"/>
+  </symbol>
+  <symbol id="ret-daniel" viewBox="0 0 200 240">
+    <use href="#ret-base"/>
+    <path d="M62 92C62 62 80 48 100 48S138 62 138 92"/>
+    <path d="M62 112C64 150 82 170 100 172S136 150 138 112"/>
+    <path d="M86 128c6-4 22-4 28 0M94 140h12"/>
+    <path d="M76 150l4 6M90 160l2 6M110 160l-2 6M124 150l-4 6" class="suave"/>
+  </symbol>
+
+  <!-- Formas de rostro (32 x 40) -->
+  <symbol id="rostro-ovalado" viewBox="0 0 32 40"><ellipse cx="16" cy="20" rx="11" ry="15"/></symbol>
+  <symbol id="rostro-redondo" viewBox="0 0 32 40"><circle cx="16" cy="20" r="13"/></symbol>
+  <symbol id="rostro-cuadrado" viewBox="0 0 32 40"><rect x="4" y="7" width="24" height="26" rx="6"/></symbol>
+  <symbol id="rostro-alargado" viewBox="0 0 32 40"><ellipse cx="16" cy="20" rx="8.5" ry="17"/></symbol>
+
+  <!-- Íconos (32 x 32) -->
+  <symbol id="pago-sinpe" viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M13 24h6"/><path d="m12.5 13 2.6 2.6 4.4-5"/></symbol>
+  <symbol id="pago-tarjeta" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 13h26M7 20h6"/></symbol>
+  <symbol id="pago-efectivo" viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="14" rx="2"/><circle cx="16" cy="16" r="3.5"/><path d="M7 13v6M25 13v6"/></symbol>
+  <symbol id="ico-parqueo" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M13 22V10h5a4 4 0 0 1 0 8h-5"/></symbol>
+  <symbol id="cabeza-base" viewBox="0 0 300 340">
+          <path class="hombros" d="M14 340C26 304 68 294 100 286L196 290C240 298 282 310 292 340Z"/>
+          <path class="piel" d="M92 340 100 282C74 262 62 220 66 172C68 104 108 52 166 50C214 48 238 82 238 118C238 128 241 136 244 146C247 154 252 166 256 180C258 186 257 192 251 195L242 197C244 203 243 208 240 211C243 215 242 219 238 221C240 226 237 232 234 236C236 250 230 268 214 280L196 292 192 340Z"/>
+          <path d="M116 166C104 160 102 184 112 196C118 202 126 196 126 188"/>
+          <path d="M214 128l10-2M206 118C214 112 224 113 232 117"/>
+        </symbol>
+</svg>
+
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<!-- Franja y barra superior (fija) -->
+<div class="cabecera" id="cabecera">
+  <div class="franja">Proyecto de muestra · negocio ficticio</div>
+  <div class="barra">
+    <div class="barra-in">
+      <a class="logo" href="#inicio" aria-label="BarberShop, ir al inicio">
+        <svg class="logo-mono" width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><use href="#monograma"/></svg>
+        <span class="logo-txt">BarberShop</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <ul id="menu-nav" class="nav-lista">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#estilos">Estilos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#reservar">Reservar</a></li>
+          <li><a href="#horario">Horario</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-sec cta-barra" id="cta-barra" href="#reservar">Reservar cita</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-nav" aria-label="Menú">
+        <span class="menu-lineas" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main id="principal">
+
+  <!-- Hero a pantalla completa -->
+  <section class="hero oscura" id="inicio" aria-labelledby="titulo-hero">
+    <picture class="hero-foto">
+      <source type="image/webp" srcset="img/hero-barberia-800.webp 800w, img/hero-barberia-1400.webp 1400w, img/hero-barberia-1920.webp 1920w" sizes="100vw">
+      <img src="img/hero-barberia-1400.webp" width="1920" height="1080" alt="Interior de barbería en blanco y negro: tres sillones de cuero negro frente a espejos con luz de fondo, lámparas colgantes y piso de madera en espiga" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-velo" aria-hidden="true"></div>
+    <div id="tope" aria-hidden="true"></div>
+    <div class="envoltura hero-cont">
+      <div class="hero-texto">
+        <p class="insignia" id="insignia" hidden><span class="punto" aria-hidden="true"></span><span id="insignia-texto"></span></p>
+        <h1 id="titulo-hero" class="hero-titulo"><span class="hero-palabras">El corte que le da seguridad</span><span class="navaja-luz" aria-hidden="true"></span></h1>
+        <p class="hero-sub">Barbería en San Pedro de Montes de Oca. Reserve su cita en menos de un minuto.</p>
+        <div class="hero-botones">
+          <a class="btn btn-pri" id="cta-hero" href="#reservar">Reservar cita</a>
+          <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-pie">
+        <ul class="datos-fila">
+          <li>Desde 2016</li>
+          <li>3 barberos</li>
+          <li>Reserva en 1 minuto</li>
+        </ul>
+        <span class="scroll-ind" aria-hidden="true"><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 — Servicios (banda clara) -->
+  <section class="seccion clara" id="servicios" aria-labelledby="t-servicios">
+    <div class="envoltura">
+      <header class="seccion-cab reveal">
+        <span class="num-grande" aria-hidden="true">01</span>
+        <p class="num">Servicios</p>
+        <h2 id="t-servicios">Servicios y precios</h2>
+        <p class="intro">Elija uno o varios. El total y la duración se calculan solos.</p>
+      </header>
+      <ol id="lista-servicios" class="carta"></ol>
+    </div>
+    <div class="banda-combo grafito" id="nota-combo"></div>
+  </section>
+
+  <!-- 02 — Estilos (banda negra) -->
+  <section class="seccion oscura" id="estilos" aria-labelledby="t-estilos">
+    <div class="envoltura">
+      <header class="seccion-cab reveal">
+        <span class="num-grande" aria-hidden="true">02</span>
+        <p class="num">Estilos</p>
+        <h2 id="t-estilos">Guía de estilos</h2>
+        <p class="intro">Compare el antes y el después, y vea para quién va cada estilo, cuánto dura y cada cuánto se mantiene.</p>
+      </header>
+
+      <div class="cmp-pestanas" role="group" aria-label="Elegir estilo">
+        <button type="button" class="pestana" data-cmp="fade" aria-pressed="true">Fade</button>
+        <button type="button" class="pestana" data-cmp="barba" aria-pressed="false">Barba</button>
+        <button type="button" class="pestana" data-cmp="clasico" aria-pressed="false">Clásico</button>
+      </div>
+
+      <div class="cmp-panel" data-panel="fade">
+        <div class="cmp-col"><div class="cmp" style="--pos:50%">
+          <svg class="cmp-capa cmp-despues ill" viewBox="0 0 300 340" role="img" aria-label="Ilustración de ejemplo: cabeza en perfil después de un fade, con los lados muy cortos">
+            <use href="#cabeza-base"/>
+            <path class="pelo" d="M238 114C234 84 214 48 168 44C132 42 108 62 104 92C124 90 150 96 170 106C196 114 220 112 238 114Z"/>
+            <path d="M104 92C76 110 64 140 66 170C68 200 80 224 94 236L104 214C100 196 104 178 112 168L126 170C128 150 142 132 158 122C150 108 130 96 104 92Z" fill="url(#grad-fade)" stroke="none"/>
+            <path d="M150 98c20 2 44 8 66 14M150 72c24 0 46 12 60 26" opacity=".5"/>
+          </svg>
+          <svg class="cmp-capa cmp-antes ill" viewBox="0 0 300 340" role="img" aria-label="Ilustración de ejemplo: cabeza en perfil antes del fade, con el pelo largo y voluminoso">
+            <use href="#cabeza-base"/>
+            <path class="pelo" d="M240 118C238 80 214 32 160 30C98 30 52 78 60 150C62 180 74 210 92 230L104 214C100 196 104 178 112 168L126 172C134 150 150 134 176 128C200 122 226 126 240 118Z"/>
+            <path d="M120 60c-18 14-30 36-34 62M150 44c-24 6-44 22-56 46" opacity=".5"/>
+          </svg>
+          <span class="cmp-et cmp-et-a" aria-hidden="true">Antes</span><span class="cmp-et cmp-et-d" aria-hidden="true">Después</span>
+          <span class="cmp-divisor" aria-hidden="true"><i></i></span>
+          <input class="cmp-rango" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar antes y después">
+        </div><p class="cmp-nota">Ilustración de ejemplo. Deslice o use las flechas del teclado.</p></div>
+        <div class="ficha" data-estilo="fade"></div>
+      </div>
+      <div class="cmp-panel" data-panel="barba" hidden>
+        <div class="cmp-col"><div class="cmp" style="--pos:50%">
+          <svg class="cmp-capa cmp-despues ill" viewBox="0 0 300 340" role="img" aria-label="Ilustración de ejemplo: cabeza en perfil después del arreglo de barba, con la barba perfilada y pareja">
+            <use href="#cabeza-base"/>
+            <path class="pelo" d="M236 114C232 84 212 52 168 48C130 46 106 66 102 100C120 96 150 100 170 108C196 116 222 114 236 114Z"/>
+            <path class="pelo" d="M236 178C242 196 244 212 240 226C240 240 232 262 214 282L196 292C170 296 140 280 128 254C118 232 120 206 126 186L146 198C170 206 204 198 236 178Z"/>
+            <path d="M140 204C160 214 196 208 226 192" opacity=".45"/>
+          </svg>
+          <svg class="cmp-capa cmp-antes ill" viewBox="0 0 300 340" role="img" aria-label="Ilustración de ejemplo: cabeza en perfil antes del arreglo de barba, con la barba larga y despareja">
+            <use href="#cabeza-base"/>
+            <path class="pelo" d="M236 114C232 84 212 52 168 48C130 46 106 66 102 100C120 96 150 100 170 108C196 116 222 114 236 114Z"/>
+            <path class="pelo" d="M230 170 240 186 246 204 240 222 248 238 238 256 244 276 226 292 232 312 206 306 196 326 176 312 156 322 140 304 122 306 124 282 106 266 114 244 104 226 118 208 114 188 134 184 152 196 186 196Z"/>
+            <path d="M150 220l-6 20M172 232l-4 26M196 238l4 26M214 224l8 20" opacity=".5"/>
+          </svg>
+          <span class="cmp-et cmp-et-a" aria-hidden="true">Antes</span><span class="cmp-et cmp-et-d" aria-hidden="true">Después</span>
+          <span class="cmp-divisor" aria-hidden="true"><i></i></span>
+          <input class="cmp-rango" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar antes y después">
+        </div><p class="cmp-nota">Ilustración de ejemplo. Deslice o use las flechas del teclado.</p></div>
+        <div class="ficha" data-estilo="barba"></div>
+      </div>
+      <div class="cmp-panel" data-panel="clasico" hidden>
+        <div class="cmp-col"><div class="cmp" style="--pos:50%">
+          <svg class="cmp-capa cmp-despues ill" viewBox="0 0 300 340" role="img" aria-label="Ilustración de ejemplo: cabeza en perfil después de un corte clásico, con raya al lado y el pelo peinado">
+            <use href="#cabeza-base"/>
+            <path class="pelo" d="M240 118C238 84 214 44 164 40C112 38 72 80 70 140C70 172 80 200 94 220L106 208C102 190 106 176 112 168L126 170C130 146 146 130 172 122C202 114 226 120 240 118Z"/>
+            <path d="M190 48C196 70 196 96 186 118M168 42C176 66 176 92 166 116M146 44C152 66 150 90 140 112M122 50C126 70 122 92 114 110" opacity=".55"/>
+            <path class="acc" d="M196 46c8 4 14 12 18 22" opacity=".9"/>
+          </svg>
+          <svg class="cmp-capa cmp-antes ill" viewBox="0 0 300 340" role="img" aria-label="Ilustración de ejemplo: cabeza en perfil antes del corte clásico, con el pelo largo y desordenado">
+            <use href="#cabeza-base"/>
+            <path class="pelo" d="M244 112 252 90 236 70 238 44 214 52 204 24 180 44 156 20 138 44 108 30 108 56 78 54 90 80 62 96 80 118 58 140 78 164 66 190 90 214 94 238 108 214 104 190 112 168 126 172 134 148 160 134 186 130 214 126Z"/>
+            <path d="M130 50c10 20 8 44-2 66M170 46c8 22 4 46-8 70M206 58c4 16 0 34-10 50" opacity=".5"/>
+          </svg>
+          <span class="cmp-et cmp-et-a" aria-hidden="true">Antes</span><span class="cmp-et cmp-et-d" aria-hidden="true">Después</span>
+          <span class="cmp-divisor" aria-hidden="true"><i></i></span>
+          <input class="cmp-rango" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar antes y después">
+        </div><p class="cmp-nota">Ilustración de ejemplo. Deslice o use las flechas del teclado.</p></div>
+        <div class="ficha" data-estilo="clasico"></div>
+      </div>
+
+      <div class="rostro reveal" aria-labelledby="t-rostro">
+        <div class="rostro-cab">
+          <h3 id="t-rostro">¿Qué estilo me conviene?</h3>
+          <p class="intro">Elija la forma de su rostro.</p>
+        </div>
+        <div class="rostro-botones" id="rostro-botones" role="group" aria-label="Forma del rostro"></div>
+        <div class="rostro-res" id="rostro-res" hidden></div>
+        <p class="nota-ej">Recomendaciones de ejemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — Equipo (banda clara) -->
+  <section class="seccion clara" id="equipo" aria-labelledby="t-equipo">
+    <div class="envoltura">
+      <header class="seccion-cab reveal">
+        <span class="num-grande" aria-hidden="true">03</span>
+        <p class="num">Equipo</p>
+        <h2 id="t-equipo">Tres barberos, una misma regla</h2>
+        <p class="intro">BarberShop abrió en 2016 de la mano de Sebastián Araya, tras años de trabajar en barberías de San José. La idea: que el cliente salga con el corte que pidió, a la hora acordada y con un trato profesional. Cada detalle importa.</p>
+      </header>
+      <div id="lista-equipo" class="equipo"></div>
+    </div>
+  </section>
+
+  <!-- 04 — Reservar (banda negra) -->
+  <section class="seccion oscura" id="reservar" aria-labelledby="t-reservar">
+    <div class="envoltura">
+      <header class="seccion-cab reveal">
+        <span class="num-grande" aria-hidden="true">04</span>
+        <p class="num">Reservar</p>
+        <h2 id="t-reservar">Arme su cita</h2>
+        <p class="intro">Cuatro pasos. Al final, la cita se envía por WhatsApp con el total ya calculado.</p>
+      </header>
+
+      <div class="reserva">
+        <div class="reserva-main">
+          <ol class="progreso" id="progreso" aria-label="Progreso de la reserva">
+            <li><button type="button" class="paso-btn" data-paso="1"><span class="paso-n">01</span><span class="paso-t">Servicios</span></button></li>
+            <li><button type="button" class="paso-btn" data-paso="2"><span class="paso-n">02</span><span class="paso-t">Barbero</span></button></li>
+            <li><button type="button" class="paso-btn" data-paso="3"><span class="paso-n">03</span><span class="paso-t">Día y hora</span></button></li>
+            <li><button type="button" class="paso-btn" data-paso="4"><span class="paso-n">04</span><span class="paso-t">Confirmar</span></button></li>
+          </ol>
+
+          <form id="form-reserva" novalidate autocomplete="off">
+            <fieldset class="paso" data-paso="1">
+              <legend tabindex="-1">Paso 1: servicios</legend>
+              <p class="ayuda">Marque los que desee. Puede elegir varios.</p>
+              <div id="paso-servicios" class="lista-sel"></div>
+              <p class="error" id="err-servicios" hidden></p>
+            </fieldset>
+
+            <fieldset class="paso" data-paso="2" hidden>
+              <legend tabindex="-1">Paso 2: barbero</legend>
+              <p class="ayuda">Elija con quién prefiere atenderse.</p>
+              <div id="paso-barberos" class="lista-sel"></div>
+            </fieldset>
+
+            <fieldset class="paso" data-paso="3" hidden>
+              <legend tabindex="-1">Paso 3: día y hora</legend>
+              <fieldset class="sub">
+                <legend>Día</legend>
+                <div id="paso-dias" class="dias"></div>
+                <p class="error" id="err-dia" hidden></p>
+              </fieldset>
+              <fieldset class="sub">
+                <legend>Hora</legend>
+                <div id="paso-horas" class="horas"></div>
+                <p class="error" id="err-hora" hidden></p>
+              </fieldset>
+              <p class="aviso">Disponibilidad de ejemplo; esta es una demostración.</p>
+            </fieldset>
+
+            <fieldset class="paso" data-paso="4" hidden>
+              <legend tabindex="-1">Paso 4: confirmar</legend>
+              <div class="campo">
+                <label for="nombre">Nombre <span class="req">(obligatorio)</span></label>
+                <input id="nombre" name="nombre" type="text" maxlength="60" autocomplete="given-name" aria-describedby="err-nombre" required>
+                <p class="error" id="err-nombre" hidden></p>
+              </div>
+              <div class="campo">
+                <label for="nota">Nota <span class="opc">(opcional)</span></label>
+                <input id="nota" name="nota" type="text" maxlength="120" autocomplete="off">
+              </div>
+              <a class="btn btn-pri btn-ancho" id="enviar" href="https://wa.me/?text=" target="_blank" rel="noopener">Enviar cita por WhatsApp</a>
+              <p class="ayuda">Se abre WhatsApp con el mensaje listo. Usted elige el contacto y lo envía.</p>
+            </fieldset>
+
+            <div class="paso-nav">
+              <button type="button" class="btn btn-sec" id="atras">Atrás</button>
+              <button type="button" class="btn btn-pri btn-sig" id="siguiente">Siguiente</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="resumen" id="resumen" aria-labelledby="t-resumen">
+          <p class="resumen-et">Resumen</p>
+          <h3 id="t-resumen">Tu cita</h3>
+          <div id="resumen-cont"></div>
+          <button type="button" class="btn-texto" id="reiniciar">Reiniciar cita</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — Galería (banda clara) -->
+  <section class="seccion clara" id="galeria-sec" aria-labelledby="t-galeria">
+    <div class="envoltura">
+      <header class="seccion-cab reveal">
+        <span class="num-grande" aria-hidden="true">05</span>
+        <p class="num">Galería</p>
+        <h2 id="t-galeria">El oficio, de cerca</h2>
+      </header>
+      <ul class="galeria" id="galeria"></ul>
+      <p class="pie-galeria" id="pie-galeria"></p>
+    </div>
+  </section>
+
+  <!-- Opiniones (banda grafito) -->
+  <section class="seccion grafito" id="opiniones" aria-labelledby="t-opiniones">
+    <div class="envoltura">
+      <header class="seccion-cab reveal">
+        <p class="num">Opiniones</p>
+        <h2 id="t-opiniones">Lo que dicen los clientes (ejemplo)</h2>
+        <p class="intro">Comentarios de ejemplo escritos para esta muestra.</p>
+      </header>
+      <div class="opiniones" id="lista-opiniones"></div>
+    </div>
+  </section>
+
+  <!-- Horario y ubicación (banda clara) -->
+  <section class="seccion clara" id="horario" aria-labelledby="t-horario">
+    <div class="envoltura">
+      <header class="seccion-cab reveal">
+        <p class="num">Visítenos</p>
+        <h2 id="t-horario">Horario y ubicación</h2>
+        <p class="intro">Precisión, estilo y buen trato.</p>
+      </header>
+      <div class="horario-grid">
+        <div class="horario-col reveal">
+          <table class="tabla-horario">
+            <caption class="sr-only">Horario de atención</caption>
+            <thead><tr><th scope="col">Día</th><th scope="col">Horario</th></tr></thead>
+            <tbody id="tabla-horario"></tbody>
+          </table>
+          <ul class="pagos" id="lista-pagos" aria-label="Medios de pago"></ul>
+          <p class="parqueo"><svg class="ill ico" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><use href="#ico-parqueo"/></svg> Parqueo para clientes.</p>
+        </div>
+        <div class="ubicacion reveal">
+          <p class="direccion"><strong>Dirección (ficticia)</strong><br>De la iglesia de San Pedro, 150 m este y 50 m sur, edificio gris, local 4. San Pedro de Montes de Oca, San José.</p>
+          <figure class="mapa">
+            <svg viewBox="0 0 320 220" class="mapa-svg" role="img" aria-label="Ilustración de referencia: desde la iglesia, 150 metros al este y 50 metros al sur está BarberShop">
+              <rect width="320" height="220" class="mapa-fondo"/>
+              <path class="calle" d="M0 60h320M0 130h320M70 0v220M210 0v220"/>
+              <path class="calle fina" d="M0 175h320M140 0v220M280 0v220"/>
+              <rect class="manzana" x="94" y="8" width="38" height="30" rx="2"/>
+              <rect class="manzana" x="224" y="140" width="46" height="26" rx="2"/>
+              <rect class="manzana" x="86" y="142" width="40" height="22" rx="2"/>
+              <rect class="manzana" x="224" y="8" width="46" height="34" rx="2"/>
+              <g class="iglesia" transform="translate(70 60)">
+                <circle r="13" class="iglesia-fondo"/>
+                <path d="M0-7v14M-5-2h10"/>
+              </g>
+              <path class="ruta" d="M83 60H210V108"/>
+              <path class="ruta-punta" d="M204 100l6 9 6-9"/>
+              <text class="mapa-txt" x="146" y="51" text-anchor="middle">150 m este</text>
+              <text class="mapa-txt" x="190" y="90" text-anchor="end">50 m sur</text>
+              <text class="mapa-txt suave" x="52" y="42" text-anchor="middle">Iglesia</text>
+              <g transform="translate(210 118)">
+                <path class="pin" d="M0 0c-9-11-14-17-14-24a14 14 0 0 1 28 0c0 7-5 13-14 24Z"/>
+                <circle cy="-24" r="4.5" class="pin-centro"/>
+              </g>
+              <text class="mapa-txt fuerte" x="232" y="100">BarberShop</text>
+              <g class="norte" transform="translate(298 30)"><path d="M0 12V-10M-5-4 0-12l5 8"/><text class="mapa-txt suave" y="28" text-anchor="middle">N</text></g>
+            </svg>
+            <figcaption>Ilustración de referencia; no es un mapa real.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Pie (banda negra) -->
+<footer class="pie oscura" id="pie">
+  <div class="envoltura">
+    <div class="pie-marca">
+      <svg class="logo-mono" width="40" height="40" viewBox="0 0 36 36" aria-hidden="true"><use href="#monograma"/></svg>
+      <p class="pie-lema">Precisión, estilo y buen trato.</p>
+    </div>
+    <div class="pie-cols">
+      <div>
+        <h2 class="pie-t">Horario</h2>
+        <ul class="pie-lista" id="pie-horario"></ul>
+      </div>
+      <div>
+        <h2 class="pie-t">Ubicación</h2>
+        <p>De la iglesia de San Pedro, 150 m este y 50 m sur, local 4. San Pedro de Montes de Oca. <span class="pie-suave">(Dirección ficticia)</span></p>
+      </div>
+      <div>
+        <h2 class="pie-t">Pagos</h2>
+        <ul class="pie-lista" id="pie-pagos"></ul>
+      </div>
+      <nav aria-label="Secciones">
+        <h2 class="pie-t">Secciones</h2>
+        <ul class="pie-lista">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#estilos">Estilos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#reservar">Reservar</a></li>
+          <li><a href="#horario">Horario</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-legal">
+      <p><strong>Proyecto de muestra</strong> — BarberShop es un negocio ficticio creado para portafolio. Diseño y desarrollo: Fabián López.</p>
+      <p class="pie-fotos" id="pie-fotos"></p>
+      <p>Retratos, ilustraciones, monograma y mapa: dibujos propios en SVG.</p>
+      <p>© 2026 BarberShop (negocio ficticio)</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Resumen compacto en celular -->
+<div class="barra-cita" id="barra-cita" hidden>
+  <p class="barra-cita-txt">Tu cita · <strong id="barra-total"></strong></p>
+  <button type="button" class="btn btn-pri" id="barra-continuar">Continuar</button>
+</div>
+
+<!-- Único aviso accesible de toda la página -->
+<div id="anuncios" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<noscript><p class="sin-js">Esta muestra necesita JavaScript activado para armar la cita.</p></noscript>
+
+<script src="js/datos.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
